@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Fai 🤍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 35px;
+      width: 400px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+      animation: pop 1s ease;
+      z-index: 2;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff5fa2;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .highlight {
+      color: #ff5fa2;
+      font-weight: 600;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff7eb3, #ff4f9a);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255, 79, 154, 0.4);
+      transition: transform 0.2s;
+      margin: 5px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .extra {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #ff5fa2;
+      min-height: 20px;
+    }
+
+    .music {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hey Fai 🤍</h1>
+
+    <p>
+      I know you have <span class="highlight">two exams tomorrow</span>  
+      and homework on top of everything…  
+      and I just wanted to be here for you.
+    </p>
+
+    <p>
+      I want you to know how much I truly  
+      <span class="highlight">adore you</span>.  
+      The way you try.  
+      The way you care.  
+      The way you keep going even when you’re tired.
+    </p>
+
+    <p>
+      I love you not for results,  
+      not for grades,  
+      but for <span class="highlight">who you are</span>.
+    </p>
+
+    <p>
+      No matter what happens tomorrow,  
+      as long as you did your best,  
+      <span class="highlight">I am already so proud of you.</span>
+    </p>
+
+    <p>
+      You’re never alone in this.  
+      I believe in you, always 🤍
+    </p>
+
+    <button onclick="showMessage()">Tap for comfort 💗</button>
+    <button onclick="toggleMusic()">Play our song 🎵</button>
+
+    <div class="extra" id="extraText"></div>
+    <div class="music" id="musicStatus">music paused</div>
+
+    <audio id="song" src="فضل شاكر - أحلى رسمه  Fadel Chaker - Ahla Rasma 2025.mp3"></audio>
+  </div>
+
+  <script>
+    const messages = [
+      "Take a deep breath… I adore you so much 🫂",
+      "You are doing more than enough, my love 🤍",
+      "No exam could ever define your worth 🌸",
+      "I’m so proud of you it actually hurts 💗",
+      "After this, you deserve rest, hugs, and peace ☁️"
+    ];
+
+    function showMessage() {
+      const text = document.getElementById("extraText");
+      const random = Math.floor(Math.random() * messages.length);
+      text.textContent = messages[random];
+    }
+
+    const song = document.getElementById("song");
+    const status = document.getElementById("musicStatus");
+
+    function toggleMusic() {
+      if (song.paused) {
+        song.play();
+        status.textContent = "now playing softly 🎶";
+      } else {
+        song.pause();
+        status.textContent = "music paused";
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
